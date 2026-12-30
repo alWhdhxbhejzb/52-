@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <title>اثنين وخمسين | سوقك في مكان واحد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="splash" id="splash" aria-label="اثنين وخمسين">
+    <div class="splash-mark"><span>اثنين</span><strong>وخمسين</strong><small>سوقك في مكان واحد</small></div>
+    <div class="splash-glow"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="اثنين وخمسين - الرئيسية">
+      <span class="brand-mark"><b>٥٢</b></span>
+      <span class="brand-words"><strong>اثنين وخمسين</strong><small>سوقك في مكان واحد</small></span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchFocus" aria-label="بحث">⌕</button>
+      <button class="icon-btn cart-open" aria-label="السلة">🛒<i id="cartCount">0</i></button>
+      <button class="icon-btn" id="accountBtn" aria-label="الحساب">♙</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-wrap">
+      <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="شن تبي تشتري اليوم؟" autocomplete="off"><button id="clearSearch" aria-label="مسح البحث">×</button></label>
+    </section>
+
+    <section class="categories-section">
+      <div class="section-heading"><h2>تسوّق حسب القسم</h2><a href="#products">كل الأقسام ←</a></div>
+      <div class="categories" id="categories">
+        <button class="category active" data-category="الكل"><span>▦</span>الكل</button>
+        <button class="category" data-category="إلكترونيات"><span>▣</span>إلكترونيات</button>
+        <button class="category" data-category="ملابس"><span>♧</span>ملابس</button>
+        <button class="category" data-category="المنزل"><span>⌂</span>المنزل</button>
+        <button class="category" data-category="هدايا"><span>♢</span>هدايا</button>
+        <button class="category" data-category="أخرى"><span>✣</span>أخرى</button>
+      </div>
+    </section>
+
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow">تجربة تسوّق ليبية</span><h1>كل اللي تبيه،<br><em>في مكان واحد.</em></h1><p>اكتشف منتجات من متاجر مختلفة وقارن بينها بسهولة.</p><a href="#products" class="primary-btn">ابدأ التسوّق <span>←</span></a></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="bag">🛍️</div><div class="spark s1">✦</div><div class="spark s2">✧</div><div class="hero-chip">52</div></div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading"><div><span class="eyebrow">اختيارات الناس</span><h2>🔥 الأكثر طلباً</h2></div><button class="text-btn" id="showAll">عرض الكل ←</button></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="stores-section" id="stores">
+      <div class="section-heading"><div><span class="eyebrow">تسوّق من مصادر متعددة</span><h2>متاجر مميزة</h2></div><button class="text-btn" id="allStores">عرض الكل ←</button></div>
+      <div class="store-list" id="storeList"></div>
+    </section>
+
+    <section class="trust-strip">
+      <div><span>✓</span><p><b>متاجر متعددة</b><small>تصفح في مكان واحد</small></p></div>
+      <div><span>↗</span><p><b>تواصل واضح</b><small>تفاصيل كل متجر ظاهرة</small></p></div>
+      <div><span>♡</span><p><b>احفظ المفضلة</b><small>ارجع للي عجبك</small></p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a class="nav-item selected" href="#"><span>⌂</span>الرئيسية</a>
+    <a class="nav-item" href="#stores"><span>▣</span>المتاجر</a>
+    <button class="nav-item" id="favoritesBtn"><span>♡</span>المفضلة</button>
+    <button class="nav-item cart-open"><span>▤</span>السلة</button>
+    <button class="nav-item" id="accountNav"><span>♙</span>حسابي</button>
+  </nav>
+
+  <div class="overlay hidden" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="سلة التسوق">
+    <div class="drawer-head"><h2>سلة التسوق</h2><button class="close-btn" data-close>×</button></div>
+    <div id="cartItems" class="drawer-content"><p class="empty">السلة فاضية حالياً.</p></div>
+    <div class="drawer-foot"><div><span>المجموع التقريبي</span><strong id="cartTotal">0 د.ل</strong></div><button class="primary-btn full" id="checkoutBtn">متابعة الطلب</button><small>هذه نسخة تجريبية؛ لا يتم تحصيل أي مدفوعات.</small></div>
+  </aside>
+
+  <div class="modal hidden" id="infoModal" role="dialog" aria-modal="true">
+    <button class="close-btn" data-close>×</button><div id="modalContent"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <footer><span class="footer-brand">اثنين وخمسين</span><p>منصة تجمع المتاجر الليبية في مكان واحد.</p><small>نسخة تجريبية — الطلبات والدفع غير مفعّلين حالياً.</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
